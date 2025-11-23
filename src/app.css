@@ -1,0 +1,15 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    background: #c6c6c6;
+    font-size: 14px;
+    font-family: 'Courier New', 'CourierPrime', courier, monospace;
+    font-weight: 700;
+}
+body {
+    display: flex;
+    flex-direction: column;
+}
