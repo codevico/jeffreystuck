@@ -1,0 +1,12 @@
+services:
+  jeffreystuck:
+    build: .
+    restart: unless-stopped
+    networks:
+      caddy_network:
+        aliases:
+          - jeffreystuck
+
+networks:
+  caddy_network:
+    external: true

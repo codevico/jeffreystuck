@@ -1,4 +1,5 @@
-import { getThreadByDocId, characters } from '$lib/emails.js'
+import { getThreadByDocId } from '$lib/emails.js'
+import { characters } from '$lib/characters.js'
 
 export const load = async({ params }) => {
     const docId = params.doc

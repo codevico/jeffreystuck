@@ -3,6 +3,6 @@
 
     if (typeof window !== 'undefined') {
         const threadId = getRandomThreadId()
-        window.location.href = `/${threadId}`
+        window.location.href = `/thread/${threadId}`
     }
 </script>

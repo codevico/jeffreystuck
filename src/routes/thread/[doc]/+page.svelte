@@ -5,7 +5,7 @@
 
     function goToRandomPage() {
         const threadId = getRandomThreadId()
-        window.location.href = `/${threadId}`
+        window.location.href = `/thread/${threadId}`
     }
 </script>
 
@@ -44,7 +44,7 @@
         border: 1px dashed grey;
         width: 100%;
         max-width: 630px;
-        word-break: break-all;
+        overflow-wrap: anywhere;
         display: flex;
         flex-direction: column;
     }
