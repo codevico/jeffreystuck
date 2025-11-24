@@ -21,7 +21,11 @@
         {/each}
         {/each}
     </div>
-    <span class="footer"><a href={'javascript:void(0)'} onclick={() => goToRandomPage()}>Random page</a></span>
+    <span class="footer">
+        <a href={'javascript:void(0)'} onclick={() => goToRandomPage()}>Random page</a>
+        <a href="https://tolom.me/" target="_blank">&copy; Tolom Industries</a>
+        <a href="https://github.com/codevico/jeffreystuck/" target="_blank">Github</a>
+    </span>
 </div>
 
 <style>
@@ -50,5 +54,11 @@
     }
     .footer {
         margin-top: auto;
+        display: flex;
+        gap: 2ch;
+        flex-wrap: wrap;
+    }
+    .footer > *:nth-child(2) {
+        margin-left: auto;
     }
 </style>

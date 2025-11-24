@@ -1,5 +1,4 @@
 // Every established character, each having their own color, handle and initials.
-
 export const characters = {
     EPSTEIN: { color: 'blue', handle: 'jeeVacation', initials: 'JV' },
     GMAX: { color: 'darkviolet', handle: 'maxwellHill', initials: 'MH' },
