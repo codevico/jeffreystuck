@@ -10,17 +10,23 @@ export const characters = {
 }
 
 // Emails don't have consistent names for senders so we use this map to point one or more display names to the person they're referring to.
-export const charactersMap = {
-    'jeffrey E.': characters.EPSTEIN,
-    'Jeffrey Epstein': characters.EPSTEIN,
-    'J': characters.EPSTEIN,
-    'J J': characters.EPSTEIN,
+const charactersMap = {
+    'jeffrey e.': characters.EPSTEIN,
+    'jeffrey epstein': characters.EPSTEIN,
+    'j': characters.EPSTEIN,
+    'j j': characters.EPSTEIN,
     '<jeevacation@gmail.com>': characters.EPSTEIN,
-    'Gmax': characters.GMAX,
+    'jeevacation@gmail.com': characters.EPSTEIN,
+    '<jeevacation>': characters.EPSTEIN,
     'gmax': characters.GMAX,
-    'Kathy Ruemmler': characters.KATHY,
-    'Peter Thiel': characters.THIEL,
-    'Steve Bannon': characters.BANNON,
-    'Noam Chomsky': characters.CHOMSKY,
-    'Thomas Jr., Landon': characters.THOMAS_LANDON
+    'g maxwell': characters.GMAX,
+    'kathy ruemmler': characters.KATHY,
+    'peter thiel': characters.THIEL,
+    'steve bannon': characters.BANNON,
+    'noam chomsky': characters.CHOMSKY,
+    'thomas jr., landon': characters.THOMAS_LANDON
+}
+
+export const getCharacter = (name) => {
+    return charactersMap[name?.replaceAll(/[█<>]/g, '')?.trim()?.toLowerCase()]
 }
