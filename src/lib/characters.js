@@ -13,6 +13,7 @@ export const characters = {
 const charactersMap = {
     'jeffrey e.': characters.EPSTEIN,
     'jeffrey epstein': characters.EPSTEIN,
+    'epstein': characters.EPSTEIN,
     'j': characters.EPSTEIN,
     'j j': characters.EPSTEIN,
     '<jeevacation@gmail.com>': characters.EPSTEIN,
@@ -23,6 +24,7 @@ const charactersMap = {
     'kathy ruemmler': characters.KATHY,
     'peter thiel': characters.THIEL,
     'steve bannon': characters.BANNON,
+    'bannon': characters.BANNON,
     'noam chomsky': characters.CHOMSKY,
     'thomas jr., landon': characters.THOMAS_LANDON
 }

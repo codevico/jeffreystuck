@@ -1,11 +1,9 @@
 import { getCharacter } from './characters'
-import data from './data/emails.json' with { type: 'json' }
-
-//export const threadIds = [...new Set(data.emails.map(email => email.doc_id))]
-export const threadIds = Object.keys(data)
+import emails from './data/emails.json' with { type: 'json' }
+import messages from './data/messages.json' with { type: 'json' }
 
 const relevantData = {}
-for (const entry of Object.entries(data)) {
+for (const entry of Object.entries(emails)) {
     // Exclude empty senders, etc.
     const threadId = entry[0]
     const thread = entry[1]
@@ -14,6 +12,22 @@ for (const entry of Object.entries(data)) {
     }
     relevantData[threadId] = thread
 }
+
+// iMessage threads
+for (const entry of Object.entries(messages)) {
+    const threadId = entry[0]
+    const messages = entry[1]
+    relevantData[threadId] = {
+        thread: {
+            messages: messages.map(message => ({
+                sender_name: message.author.replace('(?)', '').trim(),
+                sent_at: message.timestamp,
+                content_markdown: message.text
+            }))
+        }
+    }
+}
+
 const relevantThreadIds = Object.keys(relevantData)
 
 function removeSignature(text) {
@@ -41,7 +55,7 @@ function transformEmail(email) {
         ...email,
         from: character,
         text: parseEmailText(email.content_markdown),
-        date: new Date(email.sent_at)
+        date: new Date(email.sent_at.replaceAll(/[\[\]]/g, ''))
     }
 }
 
@@ -54,8 +68,7 @@ export function getRandomThreadId() {
 }
 
 export function getThreadByDocId(docId) {
-    //const emails = data.emails.filter(email => email.doc_id === docId)
-    const emails = data[docId]
-    console.log(emails.thread.messages)
-    return emails.thread.messages.sort((a, b) => new Date(a.sent_at) - new Date(b.sent_at)).map(email => transformEmail(email))
+    const thread = relevantData[docId]
+    console.log(thread)
+    return thread.thread.messages.sort((a, b) => new Date(a.sent_at) - new Date(b.sent_at)).map(email => transformEmail(email))
 }
