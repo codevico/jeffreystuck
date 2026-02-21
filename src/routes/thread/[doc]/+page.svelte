@@ -13,7 +13,7 @@
     <h1 class="title">Jeffrey: Open message.</h1>
     <div class="pesterlog">
         {#if data.firstUser && data.secondUser }
-        <span style="margin-bottom:1rem;">-- {data.firstUser.handle} <span style="color:{data.firstUser.color}">[{data.firstUser.initials}]</span> began pestering {data.secondUser.handle} <span style="color:{data.secondUser.color}">[{data.secondUser.initials}]</span> at {String(data.emails[0].date.getHours()).padStart(2, '0')}:{String(data.emails[0].date.getMinutes()).padStart(2, '0')} --</span>
+        <span style="margin-bottom:1rem;">-- {data.firstUser.handle} <span style="color:{data.firstUser.color}">[{data.firstUser.initials}]</span> began pestering {data.secondUser.handle} <span style="color:{data.secondUser.color}">[{data.secondUser.initials}]</span> at {data.emails[0].date ? `${String(data.emails[0].date.getHours()).padStart(2, '0')}:${String(data.emails[0].date.getMinutes()).padStart(2, '0')}` : '??:??'} --</span>
         {/if}
         {#each data.emails as email}
         {#each email.text.split('\n').filter(line => !!line?.trim()) as line}

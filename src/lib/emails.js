@@ -55,7 +55,7 @@ function transformEmail(email) {
         ...email,
         from: character,
         text: parseEmailText(email.content_markdown),
-        date: new Date(email.sent_at.replaceAll(/[\[\]]/g, ''))
+        date: email.sent_at ? new Date(email.sent_at.replaceAll(/[\[\]]/g, '')) : null
     }
 }
 
@@ -69,6 +69,5 @@ export function getRandomThreadId() {
 
 export function getThreadByDocId(docId) {
     const thread = relevantData[docId]
-    console.log(thread)
     return thread.thread.messages.sort((a, b) => new Date(a.sent_at) - new Date(b.sent_at)).map(email => transformEmail(email))
 }
