@@ -67,6 +67,10 @@ export function getRandomThreadId() {
     return randomPick(relevantThreadIds)
 }
 
+export function getAllThreadIds() {
+    return relevantThreadIds
+}
+
 export function getThreadByDocId(docId) {
     const thread = relevantData[docId]
     return thread.thread.messages.sort((a, b) => new Date(a.sent_at) - new Date(b.sent_at)).map(email => transformEmail(email))
